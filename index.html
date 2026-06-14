@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c0d0f" />
+  <title>The Digital Workshop · Venki — Senior Software Engineer & Product Builder</title>
+  <meta name="description" content="The Digital Workshop of Venki. Ideas enter, products leave. A senior software engineer and product builder who ships real software businesses actually use." />
+  <meta name="author" content="Venki" />
+  <meta property="og:title" content="The Digital Workshop — Venki" />
+  <meta property="og:description" content="Ideas enter. Products leave. Step inside the workshop of a senior software engineer who builds real products." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='10' fill='%230c0d0f'/><g fill='none' stroke='%23f5a623' stroke-width='7'><circle cx='50' cy='50' r='20'/><path d='M50 14v10M50 76v10M14 50h10M76 50h10M25 25l7 7M68 68l7 7M75 25l-7 7M32 68l-7 7'/></g></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="booting">
+
+  <!-- ============ TEXTURE LAYERS ============ -->
+  <div class="tex tex-grid" aria-hidden="true"></div>
+  <div class="tex tex-light" aria-hidden="true"></div>
+  <div class="tex tex-grain" aria-hidden="true"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+
+  <!-- ============ BOOT SEQUENCE ============ -->
+  <div class="boot" id="boot" role="status" aria-label="Loading workshop">
+    <div class="boot-scan" aria-hidden="true"></div>
+    <div class="boot-term" id="bootTerm"></div>
+    <div class="boot-bar"><span id="bootBar"></span></div>
+    <button class="boot-skip" id="bootSkip">SKIP ⏭</button>
+  </div>
+
+  <!-- ============ STICKY HEADER ============ -->
+  <header class="site-header" id="header">
+    <a href="#top" class="hd-brand">
+      <svg class="hd-cog" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm0 6a2 2 0 110-4 2 2 0 010 4z"/><path d="M21 12l-2-1.2c.1-.5.1-1 0-1.6L21 8l-1.5-2.6-2.2.7c-.4-.4-.9-.7-1.4-.9L15.5 3h-3l-.4 2.2c-.5.2-1 .5-1.4.9l-2.2-.7L7 8l1.9 1.2c-.1.5-.1 1.1 0 1.6L7 12l1.5 2.6 2.2-.7c.4.4.9.7 1.4.9l.4 2.2h3l.4-2.2c.5-.2 1-.5 1.4-.9l2.2.7L21 12z" opacity=".5"/></svg>
+      THE DIGITAL WORKSHOP
+    </a>
+    <nav class="hd-nav" id="hdNav" aria-label="Primary">
+      <a href="#builder">Builder</a>
+      <a href="#machines">Machines</a>
+      <a href="#tools">Tools</a>
+      <a href="#line">Assembly</a>
+      <a href="#logbook">Logbook</a>
+      <a href="#order">Start a Project</a>
+    </nav>
+    <button class="hd-menu" id="hdMenu" aria-label="Menu">MENU</button>
+  </header>
+
+  <!-- ============ HERO / DOOR ============ -->
+  <section class="hero" id="top">
+    <div class="door-wrap" aria-hidden="true">
+      <div class="door-panel door-l">
+        <span class="door-bolt" style="top:18px;left:18px"></span><span class="door-bolt" style="bottom:18px;left:18px"></span>
+        <div class="door-hazard"></div>
+      </div>
+      <div class="door-panel door-r">
+        <span class="door-bolt" style="top:18px;right:18px"></span><span class="door-bolt" style="bottom:18px;right:18px"></span>
+        <div class="door-hazard"></div>
+      </div>
+    </div>
+
+    <p class="hero-tag mono">EST. WORKSHOP · BUILT BY VENKI</p>
+    <h1 id="heroTitle" aria-label="Welcome to the Digital Workshop"></h1>
+    <p class="hero-sub">Ideas Enter. <b>Products Leave.</b></p>
+    <div class="hero-cta">
+      <a href="#order" class="btn btn-amber"><span class="led"></span> Start a Project</a>
+      <a href="#machines" class="btn">View the Machines</a>
+    </div>
+    <div class="scroll-cue">Scroll inside</div>
+  </section>
+
+  <main>
+    <!-- ============ 1 · WHO IS THIS BUILDER ============ -->
+    <section class="section" id="builder">
+      <div class="container">
+        <p class="sec-label" data-no="// 01">Who Is This Builder</p>
+        <div class="bench-grid">
+          <div class="bench-copy" data-reveal>
+            <h3>Hi, I'm Venki.</h3>
+            <p>I build software products that solve real business problems — the unglamorous, money-on-the-line kind that businesses depend on every day.</p>
+            <div class="big-line">Some developers build demos.<br><b>I build products people actually use.</b></div>
+            <p>Senior software engineer, product builder, and founder. I take an idea, put it on the bench, and don't stop until it's a working machine.</p>
+            <ul class="timeline">
+              <li><div class="yr">START</div><div class="ev">Frontend Developer</div></li>
+              <li><div class="yr">GROWTH</div><div class="ev">Senior Software Engineer</div></li>
+              <li><div class="yr">BUILD</div><div class="ev">Shipped SaaS Products</div></li>
+              <li><div class="yr">NOW</div><div class="ev">Helping Businesses Grow Online</div></li>
+            </ul>
+          </div>
+
+          <div class="bench-visual" data-reveal>
+            <svg viewBox="0 0 400 400" data-draw fill="none" stroke="currentColor" stroke-width="1.5">
+              <!-- blueprint workbench -->
+              <rect x="30" y="250" width="340" height="16"/>
+              <line x1="55" y1="266" x2="55" y2="360"/><line x1="345" y1="266" x2="345" y2="360"/>
+              <line x1="55" y1="320" x2="345" y2="320"/>
+              <!-- spread blueprint paper -->
+              <rect x="70" y="120" width="180" height="120" transform="rotate(-5 160 180)"/>
+              <rect x="170" y="150" width="160" height="100" transform="rotate(6 250 200)"/>
+              <!-- a gear sketch -->
+              <circle cx="150" cy="175" r="34"/><circle cx="150" cy="175" r="14"/>
+              <path d="M150 135v-12M150 227v-12M110 175H98M202 175h-12M122 147l-9-9M187 212l-9-9M187 147l9-9M113 212l9-9"/>
+              <!-- dimension lines -->
+              <line x1="70" y1="250" x2="70" y2="270" stroke-dasharray="3 3"/>
+              <line x1="250" y1="250" x2="250" y2="270" stroke-dasharray="3 3"/>
+              <!-- lamp -->
+              <line x1="320" y1="60" x2="320" y2="120"/><path d="M300 120h40l-8 22h-24z"/>
+              <circle cx="320" cy="58" r="6"/>
+            </svg>
+            <span class="bench-paper" style="top:8%;right:4%">v3 — works!</span>
+            <span class="bench-paper" style="bottom:12%;left:2%; transform:rotate(4deg)">ship it ✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2 · ACTIVE MACHINES ============ -->
+    <section class="section" id="machines">
+      <div class="container">
+        <p class="sec-label" data-no="// 02">Active Machines</p>
+        <h2 class="sec-title" data-reveal>The Floor Is Running</h2>
+        <p class="sec-lead" data-reveal>Each product is a live machine on the workshop floor. Status lights are on. They're working right now.</p>
+
+        <div class="machines">
+          <!-- MACHINE 001 — FrameDrops -->
+          <article class="machine" data-reveal>
+            <div class="machine-stage" data-machine="camera"></div>
+            <div class="machine-body">
+              <div class="machine-id">MACHINE 001</div>
+              <h3 class="machine-name">FrameDrops</h3>
+              <div class="machine-row">
+                <div class="machine-spec"><div class="k">Status</div><div class="v"><span class="status"><span class="led"></span> Running</span></div></div>
+                <div class="machine-spec"><div class="k">Purpose</div><div class="v">Photographer Client Delivery</div></div>
+              </div>
+              <div class="machine-spec"><div class="k">Output</div>
+                <div class="machine-feats"><span>Image Galleries</span><span>Client Selection</span><span>Agreements</span><span>Reminders</span><span>Payments</span></div>
+              </div>
+              <a class="machine-link" href="https://framedrops.in/" target="_blank" rel="noopener">Visit Live Machine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+
+          <!-- MACHINE 002 — DocGen -->
+          <article class="machine" data-reveal>
+            <div class="machine-stage" data-machine="doc"></div>
+            <div class="machine-body">
+              <div class="machine-id">MACHINE 002</div>
+              <h3 class="machine-name">DocGen</h3>
+              <div class="machine-row">
+                <div class="machine-spec"><div class="k">Status</div><div class="v"><span class="status"><span class="led"></span> Running</span></div></div>
+                <div class="machine-spec"><div class="k">Purpose</div><div class="v">Legal Document Automation</div></div>
+              </div>
+              <div class="machine-spec"><div class="k">Output</div>
+                <div class="machine-feats"><span>Agreement Generation</span><span>Affidavits</span><span>Telugu Documents</span><span>Word Export</span></div>
+              </div>
+              <a class="machine-link" href="http://docgen.in/" target="_blank" rel="noopener">Visit Live Machine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+
+          <!-- MACHINE 003 — Devi Catering -->
+          <article class="machine" data-reveal>
+            <div class="machine-stage" data-machine="leads"></div>
+            <div class="machine-body">
+              <div class="machine-id">MACHINE 003</div>
+              <h3 class="machine-name">Devi Catering</h3>
+              <div class="machine-row">
+                <div class="machine-spec"><div class="k">Status</div><div class="v"><span class="status"><span class="led"></span> Operational</span></div></div>
+                <div class="machine-spec"><div class="k">Purpose</div><div class="v">Business Website</div></div>
+              </div>
+              <div class="machine-spec"><div class="k">Output</div>
+                <div class="machine-feats"><span>Lead Generation</span><span>Brand Presence</span><span>Customer Enquiries</span></div>
+              </div>
+              <a class="machine-link" href="https://devicatering.pages.dev/" target="_blank" rel="noopener">Visit Live Machine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+
+          <!-- MACHINE 004 — Dhvani Magnet Studio -->
+          <article class="machine" data-reveal>
+            <div class="machine-stage" data-machine="magnet"></div>
+            <div class="machine-body">
+              <div class="machine-id">MACHINE 004</div>
+              <h3 class="machine-name">Dhvani Magnet Studio</h3>
+              <div class="machine-row">
+                <div class="machine-spec"><div class="k">Status</div><div class="v"><span class="status"><span class="led"></span> Running</span></div></div>
+                <div class="machine-spec"><div class="k">Purpose</div><div class="v">Custom Keepsake Store</div></div>
+              </div>
+              <div class="machine-spec"><div class="k">Output</div>
+                <div class="machine-feats"><span>Fridge Magnets</span><span>Key Chains</span><span>Personalised Keepsakes</span><span>Online Orders</span></div>
+              </div>
+              <a class="machine-link" href="https://dhvanimagnets.netlify.app/" target="_blank" rel="noopener">Visit Live Machine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+
+          <!-- MACHINE 005 — Dhanraj Plumbing Services -->
+          <article class="machine" data-reveal>
+            <div class="machine-stage" data-machine="plumb"></div>
+            <div class="machine-body">
+              <div class="machine-id">MACHINE 005</div>
+              <h3 class="machine-name">Dhanraj Plumbing Services</h3>
+              <div class="machine-row">
+                <div class="machine-spec"><div class="k">Status</div><div class="v"><span class="status"><span class="led"></span> Operational</span></div></div>
+                <div class="machine-spec"><div class="k">Purpose</div><div class="v">Service Business Website</div></div>
+              </div>
+              <div class="machine-spec"><div class="k">Output</div>
+                <div class="machine-feats"><span>Tap & Pipe Repairs</span><span>Full Building Systems</span><span>Service Enquiries</span><span>Trust & Reach</span></div>
+              </div>
+              <a class="machine-link" href="https://dhanrajplumbingservices.pages.dev/" target="_blank" rel="noopener">Visit Live Machine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3 · TOOL WALL ============ -->
+    <section class="section" id="tools">
+      <div class="container">
+        <p class="sec-label" data-no="// 03">Tools Inside The Workshop</p>
+        <h2 class="sec-title" data-reveal>The Wall</h2>
+        <p class="sec-lead" data-reveal>Every tool earns its hook. Hover one to see the problem it solves.</p>
+
+        <div class="pegboard" data-reveal>
+          <div class="peg-group">
+            <h4>Frontend Tools</h4>
+            <div class="tools">
+              <div class="tool" tabindex="0"><span class="tname">HTML</span><span class="tip">The skeleton of every product — structure that search engines and screen readers understand.</span></div>
+              <div class="tool" tabindex="0"><span class="tname">CSS</span><span class="tip">Turns raw structure into an interface people trust and enjoy using.</span></div>
+              <div class="tool" tabindex="0"><span class="tname">JavaScript</span><span class="tip">Makes pages react — the difference between a brochure and a tool.</span></div>
+              <div class="tool" tabindex="0"><span class="tname">TypeScript</span><span class="tip">Catches bugs before customers do. Safer code that scales.</span></div>
+              <div class="tool" tabindex="0"><span class="tname">Vue.js</span><span class="tip">Fast, lightweight interfaces for snappy customer-facing apps.</span></div>
+              <div class="tool" tabindex="0"><span class="tname">React</span><span class="tip">Battle-tested for complex, interactive product dashboards.</span></div>
+            </div>
+          </div>
+          <div class="peg-group">
+            <h4>Backend Tools</h4>
+            <div class="tools">
+              <div class="tool" tabindex="0"><span class="tname">Node.js</span><span class="tip">The engine room — handles the logic, data, and requests behind the scenes.</span></div>
+              <div class="tool" tabindex="0"><span class="tname">NestJS</span><span class="tip">Structured backends that stay maintainable as the product grows.</span></div>
+            </div>
+          </div>
+          <div class="peg-group">
+            <h4>Infrastructure</h4>
+            <div class="tools">
+              <div class="tool" tabindex="0"><span class="tname">AWS</span><span class="tip">Reliable cloud so your product stays online and scales with demand.</span></div>
+              <div class="tool" tabindex="0"><span class="tname">Docker</span><span class="tip">Ships the exact same environment everywhere — no "works on my machine".</span></div>
+              <div class="tool" tabindex="0"><span class="tname">PostgreSQL</span><span class="tip">A rock-solid database that keeps your business data safe and queryable.</span></div>
+              <div class="tool" tabindex="0"><span class="tname">Cloudflare</span><span class="tip">Global CDN, security and fast hosting — keeps sites quick and protected worldwide.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4 · ASSEMBLY LINE ============ -->
+    <section class="section" id="line">
+      <div class="container">
+        <p class="sec-label" data-no="// 04">From Problem To Product</p>
+        <h2 class="sec-title" data-reveal>The Assembly Line</h2>
+        <p class="sec-lead" data-reveal>A business problem goes in one end. A working product comes out the other.</p>
+
+        <div class="assembly" data-reveal>
+          <!-- run 1 -->
+          <div class="belt belt-anim">
+            <div class="belt-row">
+              <div class="belt-node">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/><path d="M19 9h.01"/></svg>
+                <div class="lbl">Photographer Struggling</div><div class="sub">Manual delivery, no payments</div>
+              </div>
+              <div class="belt-arrow">➜</div>
+              <div class="belt-node machine-box"><div class="sub">Workshop</div><div class="lbl amber">Build</div></div>
+              <div class="belt-arrow">➜</div>
+              <div class="belt-node out"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="9" cy="9" r="1.5"/></svg><div class="lbl">FrameDrops</div><div class="sub">Galleries · Payments</div></div>
+            </div>
+            <div class="belt-track"></div>
+          </div>
+          <!-- run 2 -->
+          <div class="belt belt-anim">
+            <div class="belt-row">
+              <div class="belt-node">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>
+                <div class="lbl">Document Writer Struggling</div><div class="sub">Repetitive manual paperwork</div>
+              </div>
+              <div class="belt-arrow">➜</div>
+              <div class="belt-node machine-box"><div class="sub">Workshop</div><div class="lbl amber">Build</div></div>
+              <div class="belt-arrow">➜</div>
+              <div class="belt-node out"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 12l2 2 4-4"/></svg><div class="lbl">DocGen</div><div class="sub">Auto-generated docs</div></div>
+            </div>
+            <div class="belt-track"></div>
+          </div>
+          <!-- run 3 -->
+          <div class="belt belt-anim">
+            <div class="belt-row">
+              <div class="belt-node">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13z"/><path d="M9 21v-6h6v6"/></svg>
+                <div class="lbl">Business With No Presence</div><div class="sub">Invisible online, losing leads</div>
+              </div>
+              <div class="belt-arrow">➜</div>
+              <div class="belt-node machine-box"><div class="sub">Workshop</div><div class="lbl amber">Build</div></div>
+              <div class="belt-arrow">➜</div>
+              <div class="belt-node out"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div class="lbl">Website + Leads</div><div class="sub">Enquiries flowing in</div></div>
+            </div>
+            <div class="belt-track"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5 · LOGBOOK ============ -->
+    <section class="section" id="logbook">
+      <div class="container">
+        <p class="sec-label" data-no="// 05">Workshop Logbook</p>
+        <h2 class="sec-title" data-reveal>Engineering Reports</h2>
+        <p class="sec-lead" data-reveal>Open a folder. Every build documented: the problem, the solution, the result.</p>
+
+        <div class="logbook" data-reveal>
+          <div class="folder">
+            <div class="folder-tab"><div><span class="fno">REPORT WS-001 · </span><span class="ftitle">FrameDrops</span></div><div class="folder-tab-actions"><a class="folder-live" href="https://framedrops.in/" target="_blank" rel="noopener">View Live ↗</a><div class="ftoggle">+</div></div></div>
+            <div class="folder-body"><div class="folder-inner">
+              <div class="report-block"><div class="rk">Problem</div><p>Photographers were delivering galleries over messy links, chasing clients for selections, and getting paid late — if at all.</p></div>
+              <div class="report-block"><div class="rk">Solution</div><p>A delivery platform with galleries, client selection, agreements, automated reminders and built-in payments.</p></div>
+              <div class="report-block"><div class="rk">Result</div><p class="report-result">Faster delivery, paid on time, clients delighted.</p></div>
+            </div></div>
+          </div>
+
+          <div class="folder">
+            <div class="folder-tab"><div><span class="fno">REPORT WS-002 · </span><span class="ftitle">DocGen</span></div><div class="folder-tab-actions"><a class="folder-live" href="http://docgen.in/" target="_blank" rel="noopener">View Live ↗</a><div class="ftoggle">+</div></div></div>
+            <div class="folder-body"><div class="folder-inner">
+              <div class="report-block"><div class="rk">Problem</div><p>Drafting agreements and affidavits by hand — including Telugu-language documents — was slow and error-prone.</p></div>
+              <div class="report-block"><div class="rk">Solution</div><p>An automation engine that generates agreements, affidavits and Telugu documents, exportable straight to Word.</p></div>
+              <div class="report-block"><div class="rk">Result</div><p class="report-result">Hours of paperwork done in minutes.</p></div>
+            </div></div>
+          </div>
+
+          <div class="folder">
+            <div class="folder-tab"><div><span class="fno">REPORT WS-003 · </span><span class="ftitle">Devi Catering</span></div><div class="folder-tab-actions"><a class="folder-live" href="https://devicatering.pages.dev/" target="_blank" rel="noopener">View Live ↗</a><div class="ftoggle">+</div></div></div>
+            <div class="folder-body"><div class="folder-inner">
+              <div class="report-block"><div class="rk">Problem</div><p>A catering business with great food but no online presence — invisible to customers searching nearby.</p></div>
+              <div class="report-block"><div class="rk">Solution</div><p>A fast, branded business website built to capture enquiries and showcase the menu.</p></div>
+              <div class="report-block"><div class="rk">Result</div><p class="report-result">Real brand presence, steady customer enquiries.</p></div>
+            </div></div>
+          </div>
+
+          <div class="folder">
+            <div class="folder-tab"><div><span class="fno">REPORT WS-004 · </span><span class="ftitle">Dhvani Magnet Studio</span></div><div class="folder-tab-actions"><a class="folder-live" href="https://dhvanimagnets.netlify.app/" target="_blank" rel="noopener">View Live ↗</a><div class="ftoggle">+</div></div></div>
+            <div class="folder-body"><div class="folder-inner">
+              <div class="report-block"><div class="rk">Problem</div><p>A simple idea — turning everyday items like fridge magnets and key chains into meaningful keepsakes — had no home online to tell its story or take orders.</p></div>
+              <div class="report-block"><div class="rk">Solution</div><p>A warm, story-led storefront that showcases the keepsakes and lets customers browse and order personalised pieces.</p></div>
+              <div class="report-block"><div class="rk">Result</div><p class="report-result">Everyday items become keepsakes that sell.</p></div>
+            </div></div>
+          </div>
+
+          <div class="folder">
+            <div class="folder-tab"><div><span class="fno">REPORT WS-005 · </span><span class="ftitle">Dhanraj Plumbing Services</span></div><div class="folder-tab-actions"><a class="folder-live" href="https://dhanrajplumbingservices.pages.dev/" target="_blank" rel="noopener">View Live ↗</a><div class="ftoggle">+</div></div></div>
+            <div class="folder-body"><div class="folder-inner">
+              <div class="report-block"><div class="rk">Problem</div><p>A skilled plumber handling everything from a single leaking tap to a whole building's water and drainage system — but no way for new customers to find and trust him online.</p></div>
+              <div class="report-block"><div class="rk">Solution</div><p>A clear, credibility-first service website that spells out the full range of plumbing work and makes it easy to get in touch.</p></div>
+              <div class="report-block"><div class="rk">Result</div><p class="report-result">Found, trusted, and called for the job.</p></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6 · TESTIMONIALS ============ -->
+    <section class="section" id="orders">
+      <div class="container">
+        <p class="sec-label" data-no="// 06">Completed Work Orders</p>
+        <h2 class="sec-title" data-reveal>Pinned To The Wall</h2>
+        <div class="polaroids" data-reveal>
+          <figure class="polaroid">
+            <div class="pol-head"><span>WO-118</span><span class="pol-stars">★★★★★</span></div>
+            <blockquote class="pol-text">"He didn't just build a site — he understood my whole workflow. My clients now pay before they even leave the gallery."</blockquote>
+            <div class="pol-sign">Daniel C.</div><div class="pol-biz">DC Photography</div>
+          </figure>
+          <figure class="polaroid">
+            <div class="pol-head"><span>WO-094</span><span class="pol-stars">★★★★★</span></div>
+            <blockquote class="pol-text">"Our paperwork used to eat entire afternoons. Now it's a couple of clicks. Genuinely changed how we work."</blockquote>
+            <div class="pol-sign">Lakshmi R.</div><div class="pol-biz">Legal Practice</div>
+          </figure>
+          <figure class="polaroid">
+            <div class="pol-head"><span>WO-076</span><span class="pol-stars">★★★★★</span></div>
+            <blockquote class="pol-text">"We finally show up when people search for caterers near us. The enquiries started the first week."</blockquote>
+            <div class="pol-sign">Devi K.</div><div class="pol-biz">Devi Catering</div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7 · PROJECT REQUEST ============ -->
+    <section class="section" id="order">
+      <div class="container">
+        <p class="sec-label" data-no="// 07">Open A New Project</p>
+        <div class="order">
+          <div class="order-copy" data-reveal>
+            <h3>Need Something Built?<br><b>Let's Bring It Into The Workshop.</b></h3>
+            <p>Tell me what you're trying to solve. I'll come back within 24 hours with a plan and a quote — no jargon, no pressure.</p>
+            <div class="order-actions">
+              <a href="#" class="btn btn-amber" id="startBtn"><span class="led"></span> Start Project</a>
+              <a href="tel:+919640082321" class="btn">📞 Book a Call</a>
+              <a href="https://wa.me/919640082321" class="btn" target="_blank" rel="noopener">💬 WhatsApp</a>
+            </div>
+          </div>
+
+          <form class="order-form" id="orderForm" data-id="2401" novalidate>
+            <div class="fld"><label for="o-name">Name</label><input id="o-name" name="name" required placeholder="Your name" /></div>
+            <div class="fld-row">
+              <div class="fld"><label for="o-biz">Business</label><input id="o-biz" name="business" placeholder="Business / brand" /></div>
+              <div class="fld"><label for="o-phone">Phone</label><input id="o-phone" name="phone" type="tel" required placeholder="+91 ..." /></div>
+            </div>
+            <div class="fld"><label for="o-idea">Project Idea</label><textarea id="o-idea" name="idea" rows="3" required placeholder="What do you want to build?"></textarea></div>
+            <div class="fld-row">
+              <div class="fld"><label for="o-budget">Budget</label>
+                <select id="o-budget" name="budget"><option value="">Select…</option><option>Under ₹25k</option><option>₹25k – ₹75k</option><option>₹75k – ₹2L</option><option>₹2L+</option><option>Not sure yet</option></select>
+              </div>
+              <div class="fld"><label for="o-time">Timeline</label>
+                <select id="o-time" name="timeline"><option value="">Select…</option><option>ASAP</option><option>2–4 weeks</option><option>1–2 months</option><option>Flexible</option></select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-amber" style="width:100%; justify-content:center"><span class="led"></span> Submit Work Order</button>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <div class="fb-name">The Digital Workshop</div>
+        <p>Built by Venki — senior software engineer & product builder. Ideas enter, products leave.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Workshop</h5>
+        <a href="#builder">The Builder</a><a href="#machines">Active Machines</a><a href="#tools">Tools</a><a href="#logbook">Logbook</a>
+      </div>
+      <div class="foot-col">
+        <h5>Machines</h5>
+        <a href="https://framedrops.in/" target="_blank" rel="noopener">FrameDrops ↗</a><a href="http://docgen.in/" target="_blank" rel="noopener">DocGen ↗</a><a href="https://devicatering.pages.dev/" target="_blank" rel="noopener">Devi Catering ↗</a><a href="https://dhvanimagnets.netlify.app/" target="_blank" rel="noopener">Dhvani Magnet Studio ↗</a><a href="https://dhanrajplumbingservices.pages.dev/" target="_blank" rel="noopener">Dhanraj Plumbing ↗</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="mailto:venkikethavath2020@gmail.com">venkikethavath2020@gmail.com</a>
+        <a href="tel:+919640082321">Book a Call</a>
+        <a href="https://wa.me/919640082321">WhatsApp</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© <span id="year"></span> THE DIGITAL WORKSHOP · VENKI</span>
+      <span>STATUS: <span class="amber">● ALL MACHINES OPERATIONAL</span></span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
